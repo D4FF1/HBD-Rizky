@@ -39,7 +39,7 @@
         }
 
         .opening h1 {
-            font-size: 4rem;
+            font-size: 4.5rem;
             margin-bottom: 20px;
             text-shadow: 0 0 10px rgba(255, 255, 255, 0.5);
             opacity: 0;
@@ -107,47 +107,6 @@
             margin: 0 auto 30px;
         }
 
-        /* Section Galeri */
-        .gallery {
-            padding: 100px 0;
-        }
-
-        .gallery h2 {
-            text-align: center;
-            font-size: 2.5rem;
-            margin-bottom: 50px;
-        }
-
-        .photo-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
-            gap: 20px;
-        }
-
-        .photo-item {
-            border-radius: 10px;
-            overflow: hidden;
-            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
-            transition: transform 0.3s ease;
-            height: 250px;
-            position: relative;
-        }
-
-        .photo-item:hover {
-            transform: translateY(-10px);
-        }
-
-        .photo-item img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            transition: transform 0.5s ease;
-        }
-
-        .photo-item:hover img {
-            transform: scale(1.1);
-        }
-
         /* Section Musik */
         .music-player {
             text-align: center;
@@ -182,6 +141,85 @@
             transform: scale(1.2);
         }
 
+        /* Section Quotes */
+        .quotes {
+            padding: 80px 0;
+            text-align: center;
+        }
+
+        .quotes h2 {
+            font-size: 2.5rem;
+            margin-bottom: 50px;
+        }
+
+        .quote-container {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            padding: 40px;
+            margin-bottom: 30px;
+            position: relative;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        .quote-container:before {
+            content: '"';
+            font-size: 6rem;
+            position: absolute;
+            top: -20px;
+            left: 20px;
+            color: rgba(255, 255, 255, 0.2);
+        }
+
+        .quote {
+            font-size: 1.5rem;
+            font-style: italic;
+            margin-bottom: 20px;
+        }
+
+        .author {
+            font-size: 1.2rem;
+            font-weight: bold;
+        }
+
+        /* Section Countdown */
+        .countdown {
+            padding: 80px 0;
+            text-align: center;
+        }
+
+        .countdown h2 {
+            font-size: 2.5rem;
+            margin-bottom: 30px;
+        }
+
+        .timer {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .time-unit {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            padding: 20px;
+            min-width: 120px;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        .time-value {
+            font-size: 3rem;
+            font-weight: bold;
+            margin-bottom: 10px;
+            text-shadow: 0 0 10px rgba(255, 255, 255, 0.5);
+        }
+
+        .time-label {
+            font-size: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
         /* Footer */
         footer {
             text-align: center;
@@ -195,6 +233,15 @@
             to {
                 opacity: 1;
                 transform: translateY(0);
+            }
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-20px);
             }
         }
 
@@ -215,6 +262,88 @@
             }
         }
 
+        /* Balon */
+        .balloon {
+            position: absolute;
+            width: 40px;
+            height: 50px;
+            background: #ff4081;
+            border-radius: 50%;
+            animation: float 6s ease-in-out infinite;
+            z-index: -1;
+        }
+
+        .balloon:before {
+            content: '';
+            position: absolute;
+            width: 2px;
+            height: 50px;
+            background: rgba(255, 255, 255, 0.5);
+            bottom: -50px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        /* Kue Ulang Tahun */
+        .cake {
+            position: relative;
+            width: 200px;
+            height: 100px;
+            margin: 30px auto;
+        }
+
+        .cake-base {
+            position: absolute;
+            bottom: 0;
+            width: 200px;
+            height: 60px;
+            background: #8B4513;
+            border-radius: 10px 10px 0 0;
+        }
+
+        .cake-top {
+            position: absolute;
+            bottom: 60px;
+            left: 20px;
+            width: 160px;
+            height: 40px;
+            background: #FFB6C1;
+            border-radius: 10px 10px 0 0;
+        }
+
+        .candle {
+            position: absolute;
+            bottom: 100px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 10px;
+            height: 30px;
+            background: #FFF;
+            border-radius: 5px;
+        }
+
+        .flame {
+            position: absolute;
+            bottom: 130px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 15px;
+            height: 20px;
+            background: #FFD700;
+            border-radius: 50% 50% 20% 20%;
+            animation: flicker 0.5s infinite alternate;
+            box-shadow: 0 0 10px #FFD700;
+        }
+
+        @keyframes flicker {
+            0% {
+                transform: translateX(-50%) scale(1);
+            }
+            100% {
+                transform: translateX(-50%) scale(1.1);
+            }
+        }
+
         /* Responsif */
         @media (max-width: 768px) {
             .opening h1 {
@@ -225,8 +354,12 @@
                 font-size: 1.2rem;
             }
             
-            .photo-grid {
-                grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+            .timer {
+                flex-wrap: wrap;
+            }
+            
+            .time-unit {
+                min-width: 100px;
             }
         }
     </style>
@@ -237,6 +370,14 @@
         <h1>Selamat Ulang Tahun!</h1>
         <p>Hari ini adalah hari spesial untuk seseorang yang sangat berarti</p>
         <button class="btn" id="startBtn">Buka Kejutan</button>
+        
+        <!-- Balon -->
+        <div class="balloon" style="left: 10%; animation-delay: 0s; background: #ff4081;"></div>
+        <div class="balloon" style="left: 20%; animation-delay: 1s; background: #4CAF50;"></div>
+        <div class="balloon" style="left: 30%; animation-delay: 2s; background: #2196F3;"></div>
+        <div class="balloon" style="left: 70%; animation-delay: 3s; background: #FFC107;"></div>
+        <div class="balloon" style="left: 80%; animation-delay: 4s; background: #9C27B0;"></div>
+        <div class="balloon" style="left: 90%; animation-delay: 5s; background: #FF5722;"></div>
     </section>
 
     <!-- Section Ucapan -->
@@ -245,9 +386,38 @@
             <h2>Untuk Teman Terbaikku</h2>
             <p>Di hari yang istimewa ini, aku ingin mengucapkan selamat ulang tahun untukmu! Semoga semua impian dan harapanmu terkabul. Terima kasih telah menjadi teman yang selalu ada dalam suka dan duka.</p>
             <p>Kuharap tahun ini membawa lebih banyak kebahagiaan, kesuksesan, dan petualangan baru dalam hidupmu. Jangan pernah berubah, tetaplah menjadi orang yang luar biasa seperti sekarang.</p>
+            
+            <!-- Kue Ulang Tahun -->
+            <div class="cake">
+                <div class="cake-base"></div>
+                <div class="cake-top"></div>
+                <div class="candle"></div>
+                <div class="flame"></div>
+            </div>
+            
             <p>Dengan penuh kasih sayang,<br> Daffi</p>
         </div>
     </section>
+
+    <!-- Section Quotes -->
+    <section class="quotes" id="quotes" style="display: none;">
+        <div class="container">
+            <h2>Kata-Kata Indah untukmu</h2>
+            <div class="quote-container">
+                <p class="quote">"Persahabatan sejati seperti fosfor, bersinar paling terang ketika segalanya gelap."</p>
+                <p class="author">- Leigh Hunt</p>
+            </div>
+            <div class="quote-container">
+                <p class="quote">"Teman sejati adalah mereka yang datang ketika seluruh dunia pergi."</p>
+                <p class="author">- Walter Winchell</p>
+            </div>
+            <div class="quote-container">
+                <p class="quote">"Kebahagiaan terbesar dalam hidup adalah keyakinan bahwa kita dicintai."</p>
+                <p class="author">- Victor Hugo</p>
+            </div>
+        </div>
+    </section>
+
     <!-- Section Musik -->
     <section class="music-player" id="music" style="display: none;">
         <div class="container">
@@ -258,7 +428,7 @@
                 <button id="nextBtn"><i class="fas fa-forward"></i></button>
             </div>
             <audio id="birthdaySong" loop>
-                <source src="https://www.soundjay.com/misc/sounds/happy-birthday-song.mp3" type="audio/mpeg">
+                <source src="wwd.mp3juice.blog - Jamrud - Selamat Ulang Tahun (lyrics) (64 KBps).mp3" type="audio/mpeg">
                 Browser Anda tidak mendukung elemen audio.
             </audio>
         </div>
@@ -276,12 +446,17 @@
         const startBtn = document.getElementById('startBtn');
         const openingSection = document.getElementById('opening');
         const wishesSection = document.getElementById('wishes');
-        const gallerySection = document.getElementById('gallery');
+        const quotesSection = document.getElementById('quotes');
+        const countdownSection = document.getElementById('countdown');
         const musicSection = document.getElementById('music');
         const playBtn = document.getElementById('playBtn');
-        const prevBtn = document.getElementById('prevBtn');
-        const nextBtn = document.getElementById('nextBtn');
         const birthdaySong = document.getElementById('birthdaySong');
+        
+        // Elemen countdown
+        const daysEl = document.getElementById('days');
+        const hoursEl = document.getElementById('hours');
+        const minutesEl = document.getElementById('minutes');
+        const secondsEl = document.getElementById('seconds');
         
         // Status pemutaran musik
         let isPlaying = false;
@@ -296,19 +471,27 @@
             wishesSection.style.animation = 'fadeInUp 1s forwards';
             
             setTimeout(() => {
-                gallerySection.style.display = 'block';
-                gallerySection.style.animation = 'fadeInUp 1s forwards';
+                quotesSection.style.display = 'block';
+                quotesSection.style.animation = 'fadeInUp 1s forwards';
             }, 500);
+            
+            setTimeout(() => {
+                countdownSection.style.display = 'block';
+                countdownSection.style.animation = 'fadeInUp 1s forwards';
+            }, 1000);
             
             setTimeout(() => {
                 musicSection.style.display = 'block';
                 musicSection.style.animation = 'fadeInUp 1s forwards';
-            }, 1000);
+            }, 1500);
             
             // Mulai pemutaran musik
             birthdaySong.play();
             isPlaying = true;
             playBtn.innerHTML = '<i class="fas fa-pause"></i>';
+            
+            // Mulai countdown
+            startCountdown();
             
             // Buat efek konfeti
             createConfetti();
@@ -347,6 +530,33 @@
                     confetti.remove();
                 }, 5000);
             }
+        }
+        
+        // Fungsi countdown
+        function startCountdown() {
+            // Set tanggal ulang tahun berikutnya (contoh: 1 tahun dari sekarang)
+            const nextBirthday = new Date();
+            nextBirthday.setFullYear(nextBirthday.getFullYear() + 1);
+            nextBirthday.setMonth(0); // Januari
+            nextBirthday.setDate(1); // Tanggal 1
+            
+            function updateCountdown() {
+                const now = new Date();
+                const diff = nextBirthday - now;
+                
+                const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+                const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+                const seconds = Math.floor((diff % (1000 * 60)) / 1000);
+                
+                daysEl.textContent = days;
+                hoursEl.textContent = hours;
+                minutesEl.textContent = minutes;
+                secondsEl.textContent = seconds;
+            }
+            
+            updateCountdown();
+            setInterval(updateCountdown, 1000);
         }
         
         // Tambahkan beberapa konfeti saat halaman dimuat

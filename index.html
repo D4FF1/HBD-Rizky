@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Selamat Ulang Tahun!</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
+            color: white;
+            overflow-x: hidden;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* Section Pembukaan */
+        .opening {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .opening h1 {
+            font-size: 4rem;
+            margin-bottom: 20px;
+            text-shadow: 0 0 10px rgba(255, 255, 255, 0.5);
+            opacity: 0;
+            transform: translateY(50px);
+            animation: fadeInUp 1s forwards 0.5s;
+        }
+
+        .opening p {
+            font-size: 1.5rem;
+            margin-bottom: 30px;
+            opacity: 0;
+            transform: translateY(50px);
+            animation: fadeInUp 1s forwards 1s;
+        }
+
+        .btn {
+            padding: 12px 30px;
+            background: #ff4081;
+            color: white;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.2rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            opacity: 0;
+            transform: translateY(50px);
+            animation: fadeInUp 1s forwards 1.5s;
+            box-shadow: 0 5px 15px rgba(255, 64, 129, 0.4);
+        }
+
+        .btn:hover {
+            background: #e91e63;
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(255, 64, 129, 0.6);
+        }
+
+        /* Section Ucapan */
+        .wishes {
+            padding: 100px 0;
+            text-align: center;
+        }
+
+        .wishes h2 {
+            font-size: 2.5rem;
+            margin-bottom: 30px;
+            position: relative;
+            display: inline-block;
+        }
+
+        .wishes h2:after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 3px;
+            background: #ff4081;
+        }
+
+        .wishes p {
+            font-size: 1.2rem;
+            line-height: 1.8;
+            max-width: 800px;
+            margin: 0 auto 30px;
+        }
+
+        /* Section Galeri */
+        .gallery {
+            padding: 100px 0;
+        }
+
+        .gallery h2 {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 50px;
+        }
+
+        .photo-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        .photo-item {
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+            transition: transform 0.3s ease;
+            height: 250px;
+            position: relative;
+        }
+
+        .photo-item:hover {
+            transform: translateY(-10px);
+        }
+
+        .photo-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .photo-item:hover img {
+            transform: scale(1.1);
+        }
+
+        /* Section Musik */
+        .music-player {
+            text-align: center;
+            padding: 50px 0;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            margin: 50px 0;
+        }
+
+        .music-player h2 {
+            margin-bottom: 20px;
+        }
+
+        .player-controls {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .player-controls button {
+            background: none;
+            border: none;
+            color: white;
+            font-size: 2rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .player-controls button:hover {
+            color: #ff4081;
+            transform: scale(1.2);
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 30px 0;
+            background: rgba(0, 0, 0, 0.2);
+            margin-top: 50px;
+        }
+
+        /* Animasi */
+        @keyframes fadeInUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Efek Konfeti */
+        .confetti {
+            position: fixed;
+            width: 10px;
+            height: 10px;
+            background-color: #f00;
+            opacity: 0.8;
+            animation: fall linear forwards;
+            z-index: 1000;
+        }
+
+        @keyframes fall {
+            to {
+                transform: translateY(100vh) rotate(360deg);
+            }
+        }
+
+        /* Responsif */
+        @media (max-width: 768px) {
+            .opening h1 {
+                font-size: 2.5rem;
+            }
+            
+            .opening p {
+                font-size: 1.2rem;
+            }
+            
+            .photo-grid {
+                grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Section Pembukaan -->
+    <section class="opening" id="opening">
+        <h1>Selamat Ulang Tahun!</h1>
+        <p>Hari ini adalah hari spesial untuk seseorang yang sangat berarti</p>
+        <button class="btn" id="startBtn">Buka Kejutan</button>
+    </section>
+
+    <!-- Section Ucapan -->
+    <section class="wishes" id="wishes" style="display: none;">
+        <div class="container">
+            <h2>Untuk Teman Terbaikku</h2>
+            <p>Di hari yang istimewa ini, aku ingin mengucapkan selamat ulang tahun untukmu! Semoga semua impian dan harapanmu terkabul. Terima kasih telah menjadi teman yang selalu ada dalam suka dan duka.</p>
+            <p>Kuharap tahun ini membawa lebih banyak kebahagiaan, kesuksesan, dan petualangan baru dalam hidupmu. Jangan pernah berubah, tetaplah menjadi orang yang luar biasa seperti sekarang.</p>
+            <p>Dengan penuh kasih sayang,<br> Daffi</p>
+        </div>
+    </section>
+    <!-- Section Musik -->
+    <section class="music-player" id="music" style="display: none;">
+        <div class="container">
+            <h2>Lagu Ulang Tahun</h2>
+            <div class="player-controls">
+                <button id="prevBtn"><i class="fas fa-backward"></i></button>
+                <button id="playBtn"><i class="fas fa-play"></i></button>
+                <button id="nextBtn"><i class="fas fa-forward"></i></button>
+            </div>
+            <audio id="birthdaySong" loop>
+                <source src="https://www.soundjay.com/misc/sounds/happy-birthday-song.mp3" type="audio/mpeg">
+                Browser Anda tidak mendukung elemen audio.
+            </audio>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p>Dibuat dengan ❤️ untuk ulang tahunmu yang spesial</p>
+        </div>
+    </footer>
+
+    <script>
+        // Elemen DOM
+        const startBtn = document.getElementById('startBtn');
+        const openingSection = document.getElementById('opening');
+        const wishesSection = document.getElementById('wishes');
+        const gallerySection = document.getElementById('gallery');
+        const musicSection = document.getElementById('music');
+        const playBtn = document.getElementById('playBtn');
+        const prevBtn = document.getElementById('prevBtn');
+        const nextBtn = document.getElementById('nextBtn');
+        const birthdaySong = document.getElementById('birthdaySong');
+        
+        // Status pemutaran musik
+        let isPlaying = false;
+        
+        // Event listener untuk tombol mulai
+        startBtn.addEventListener('click', function() {
+            // Sembunyikan section pembukaan
+            openingSection.style.display = 'none';
+            
+            // Tampilkan section lainnya dengan animasi
+            wishesSection.style.display = 'block';
+            wishesSection.style.animation = 'fadeInUp 1s forwards';
+            
+            setTimeout(() => {
+                gallerySection.style.display = 'block';
+                gallerySection.style.animation = 'fadeInUp 1s forwards';
+            }, 500);
+            
+            setTimeout(() => {
+                musicSection.style.display = 'block';
+                musicSection.style.animation = 'fadeInUp 1s forwards';
+            }, 1000);
+            
+            // Mulai pemutaran musik
+            birthdaySong.play();
+            isPlaying = true;
+            playBtn.innerHTML = '<i class="fas fa-pause"></i>';
+            
+            // Buat efek konfeti
+            createConfetti();
+        });
+        
+        // Kontrol musik
+        playBtn.addEventListener('click', function() {
+            if (isPlaying) {
+                birthdaySong.pause();
+                isPlaying = false;
+                playBtn.innerHTML = '<i class="fas fa-play"></i>';
+            } else {
+                birthdaySong.play();
+                isPlaying = true;
+                playBtn.innerHTML = '<i class="fas fa-pause"></i>';
+            }
+        });
+        
+        // Fungsi untuk membuat efek konfeti
+        function createConfetti() {
+            const colors = ['#ff0000', '#00ff00', '#0000ff', '#ffff00', '#ff00ff', '#00ffff'];
+            
+            for (let i = 0; i < 150; i++) {
+                const confetti = document.createElement('div');
+                confetti.className = 'confetti';
+                confetti.style.left = Math.random() * 100 + 'vw';
+                confetti.style.animationDuration = Math.random() * 3 + 2 + 's';
+                confetti.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                confetti.style.width = Math.random() * 10 + 5 + 'px';
+                confetti.style.height = Math.random() * 10 + 5 + 'px';
+                
+                document.body.appendChild(confetti);
+                
+                // Hapus konfeti setelah animasi selesai
+                setTimeout(() => {
+                    confetti.remove();
+                }, 5000);
+            }
+        }
+        
+        // Tambahkan beberapa konfeti saat halaman dimuat
+        window.addEventListener('load', function() {
+            createConfetti();
+        });
+    </script>
+</body>
+</html>
